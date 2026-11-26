@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Management System (C++)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1c2233;
+    --muted: #5b6478;
+    --accent: #2f5bea;
+    --border: #e1e5ef;
+    --code-bg: #101626;
+    --code-text: #d7e0ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1220;
+      --card: #171c2e;
+      --text: #eef1fa;
+      --muted: #9aa4bd;
+      --accent: #7b9bff;
+      --border: #263050;
+      --code-bg: #0a0e1a;
+      --code-text: #d7e0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    padding: 64px 20px 48px;
+    text-align: center;
+    background: linear-gradient(135deg, #2f5bea, #6a3df0);
+    color: #fff;
+  }
+  header h1 { margin: 0 0 10px; font-size: 2.2rem; }
+  header p { margin: 0 auto; max-width: 620px; opacity: 0.92; }
+  .btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 26px;
+    background: #fff;
+    color: #2f5bea;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
+  section { margin-bottom: 36px; }
+  h2 { margin: 0 0 14px; font-size: 1.4rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+  figure {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  figure img { width: 100%; border-radius: 8px; display: block; }
+  figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+  footer {
+    text-align: center;
+    padding: 24px 20px 40px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bank Management System</h1>
+  <p>A menu-driven console application in C++ that simulates basic banking operations, built during my IT training at CodSoft.</p>
+  <a class="btn" href="https://github.com/Anushkakhandelwal-24/Bank-Management-System-" target="_blank" rel="noopener">View Code on GitHub</a>
+</header>
+
+<main>
+
+  <section>
+    <h2>About the Project</h2>
+    <div class="card">
+      <p>This project lets a user manage bank accounts from a simple menu. Account data is stored permanently in a file, so it is still available after the program is closed. Every transaction is protected with a 4-digit PIN.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Create Account</h3><p>Open a new account with a unique number, name, PIN and a minimum opening balance.</p></div>
+      <div class="card"><h3>Deposit</h3><p>Add money to an account after PIN verification.</p></div>
+      <div class="card"><h3>Withdraw</h3><p>Take money out, with a check that blocks overdrafts.</p></div>
+      <div class="card"><h3>Check Balance</h3><p>View account details securely with the PIN.</p></div>
+      <div class="card"><h3>Display All Accounts</h3><p>See every account in a clean table.</p></div>
+      <div class="card"><h3>Delete Account</h3><p>Remove an account permanently after PIN confirmation.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Concepts Used</h2>
+    <div class="tags">
+      <span>Classes and Objects</span>
+      <span>File Handling (fstream)</span>
+      <span>Functions</span>
+      <span>Loops and Switch-Case</span>
+      <span>Input Validation</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <div class="grid" id="shots">
+      <figure><img src="screenshots/menu.png" alt="Main menu" onerror="this.parentElement.style.display='none'"><figcaption>Main menu</figcaption></figure>
+      <figure><img src="screenshots/create.png" alt="Create account" onerror="this.parentElement.style.display='none'"><figcaption>Create account</figcaption></figure>
+      <figure><img src="screenshots/display.png" alt="Display all accounts" onerror="this.parentElement.style.display='none'"><figcaption>Display all accounts</figcaption></figure>
+      <figure><img src="screenshots/deposit.png" alt="Deposit" onerror="this.parentElement.style.display='none'"><figcaption>Deposit</figcaption></figure>
+      <figure><img src="screenshots/withdraw.png" alt="Withdraw" onerror="this.parentElement.style.display='none'"><figcaption>Withdraw</figcaption></figure>
+      <figure><img src="screenshots/balance.png" alt="Check balance" onerror="this.parentElement.style.display='none'"><figcaption>Check balance</figcaption></figure>
+      <figure><img src="screenshots/errors.png" alt="Error handling" onerror="this.parentElement.style.display='none'"><figcaption>Error handling</figcaption></figure>
+      <figure><img src="screenshots/delete.png" alt="Delete account" onerror="this.parentElement.style.display='none'"><figcaption>Delete account</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to Run</h2>
+<pre>g++ bms.cpp -o bank
+./bank        # on Windows: bank.exe</pre>
+  </section>
+
+  <section>
+    <h2>Future Scope</h2>
+    <div class="card">
+      <p>Add a graphical interface, store data in a database, encrypt PINs, add transaction history, and support multiple account types such as savings and current.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made by Anushka Khandelwal &middot;
+  <a href="https://github.com/Anushkakhandelwal-24/Bank-Management-System-" target="_blank" rel="noopener">GitHub Repository</a>
+</footer>
+
+</body>
+</html>
