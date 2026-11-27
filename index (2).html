@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bank Management System (C++)</title>
+<style>
+  :root {
+    --bg: #f6f7fb;
+    --card: #ffffff;
+    --text: #1c2233;
+    --muted: #5b6478;
+    --accent: #2f5bea;
+    --border: #e1e5ef;
+    --code-bg: #101626;
+    --code-text: #d7e0ff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1220;
+      --card: #171c2e;
+      --text: #eef1fa;
+      --muted: #9aa4bd;
+      --accent: #7b9bff;
+      --border: #263050;
+      --code-bg: #0a0e1a;
+      --code-text: #d7e0ff;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+  }
+  header {
+    padding: 64px 20px 48px;
+    text-align: center;
+    background: linear-gradient(135deg, #2f5bea, #6a3df0);
+    color: #fff;
+  }
+  header h1 { margin: 0 0 10px; font-size: 2.2rem; }
+  header p { margin: 0 auto; max-width: 620px; opacity: 0.92; }
+  .btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 12px 26px;
+    background: #fff;
+    color: #2f5bea;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+  }
+  main { max-width: 900px; margin: 0 auto; padding: 32px 20px 60px; }
+  section { margin-bottom: 36px; }
+  h2 { margin: 0 0 14px; font-size: 1.4rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--accent); }
+  .card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 0.9rem;
+  }
+  pre {
+    background: var(--code-bg);
+    color: var(--code-text);
+    padding: 16px;
+    border-radius: 12px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+  }
+  figure {
+    margin: 0;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 10px;
+  }
+  figure img { width: 100%; border-radius: 8px; display: block; }
+  figcaption { margin-top: 8px; font-size: 0.9rem; color: var(--muted); text-align: center; }
+  .demo-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+  .demo-form label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+  .demo-form input {
+    width: 100%; padding: 10px 12px; font-size: 1rem;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg); color: var(--text);
+  }
+  .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  .demo-actions button {
+    padding: 10px 18px; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+    border: 0; border-radius: 8px; background: var(--accent); color: #fff;
+  }
+  .demo-actions button.danger { background: #d8453a; }
+  .console {
+    margin-top: 16px; padding: 14px; min-height: 52px;
+    background: var(--code-bg); color: var(--code-text);
+    border-radius: 10px; font-family: Consolas, monospace; font-size: 0.92rem;
+    white-space: pre-wrap;
+  }
+  .console.ok { border-left: 4px solid #35c46a; }
+  .console.err { border-left: 4px solid #e5584d; }
+  .table-wrap { overflow-x: auto; margin-top: 16px; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 600; }
+  .note { font-size: 0.85rem; color: var(--muted); margin-top: 12px; }
+  footer {
+    text-align: center;
+    padding: 24px 20px 40px;
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+  footer a { color: var(--accent); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Bank Management System</h1>
+  <p>A menu-driven console application in C++ that simulates basic banking operations, built during my IT training at CodSoft.</p>
+  <a class="btn" href="https://github.com/Anushkakhandelwal-24/Bank-Management-System-" target="_blank" rel="noopener">View Code on GitHub</a>
+</header>
+
+<main>
+
+  <section>
+    <h2>About the Project</h2>
+    <div class="card">
+      <p>This project lets a user manage bank accounts from a simple menu. Account data is stored permanently in a file, so it is still available after the program is closed. Every transaction is protected with a 4-digit PIN.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Features</h2>
+    <div class="grid">
+      <div class="card"><h3>Create Account</h3><p>Open a new account with a unique number, name, PIN and a minimum opening balance.</p></div>
+      <div class="card"><h3>Deposit</h3><p>Add money to an account after PIN verification.</p></div>
+      <div class="card"><h3>Withdraw</h3><p>Take money out, with a check that blocks overdrafts.</p></div>
+      <div class="card"><h3>Check Balance</h3><p>View account details securely with the PIN.</p></div>
+      <div class="card"><h3>Display All Accounts</h3><p>See every account in a clean table.</p></div>
+      <div class="card"><h3>Delete Account</h3><p>Remove an account permanently after PIN confirmation.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Concepts Used</h2>
+    <div class="tags">
+      <span>Classes and Objects</span>
+      <span>File Handling (fstream)</span>
+      <span>Functions</span>
+      <span>Loops and Switch-Case</span>
+      <span>Input Validation</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>Screenshots</h2>
+    <div class="grid" id="shots">
+      <figure><img src="screenshots/menu.png" alt="Main menu" onerror="this.parentElement.style.display='none'"><figcaption>Main menu</figcaption></figure>
+      <figure><img src="screenshots/create.png" alt="Create account" onerror="this.parentElement.style.display='none'"><figcaption>Create account</figcaption></figure>
+      <figure><img src="screenshots/display.png" alt="Display all accounts" onerror="this.parentElement.style.display='none'"><figcaption>Display all accounts</figcaption></figure>
+      <figure><img src="screenshots/deposit.png" alt="Deposit" onerror="this.parentElement.style.display='none'"><figcaption>Deposit</figcaption></figure>
+      <figure><img src="screenshots/withdraw.png" alt="Withdraw" onerror="this.parentElement.style.display='none'"><figcaption>Withdraw</figcaption></figure>
+      <figure><img src="screenshots/balance.png" alt="Check balance" onerror="this.parentElement.style.display='none'"><figcaption>Check balance</figcaption></figure>
+      <figure><img src="screenshots/errors.png" alt="Error handling" onerror="this.parentElement.style.display='none'"><figcaption>Error handling</figcaption></figure>
+      <figure><img src="screenshots/delete.png" alt="Delete account" onerror="this.parentElement.style.display='none'"><figcaption>Delete account</figcaption></figure>
+    </div>
+  </section>
+
+  <section>
+    <h2>Live Demo</h2>
+    <div class="card">
+      <div class="demo-form">
+        <div><label for="accNo">Account number</label><input id="accNo" type="number" placeholder="e.g. 101"></div>
+        <div><label for="accName">Name (only for new account)</label><input id="accName" type="text" maxlength="49" placeholder="e.g. Anushka"></div>
+        <div><label for="accPin">4-digit PIN</label><input id="accPin" type="password" inputmode="numeric" maxlength="4" placeholder="e.g. 1234"></div>
+        <div><label for="accAmt">Amount (opening deposit: min 500)</label><input id="accAmt" type="number" placeholder="e.g. 1000"></div>
+      </div>
+      <div class="demo-actions">
+        <button onclick="createAccount()">Create Account</button>
+        <button onclick="transaction(true)">Deposit</button>
+        <button onclick="transaction(false)">Withdraw</button>
+        <button onclick="checkBalance()">Check Balance</button>
+        <button class="danger" onclick="deleteAccount()">Delete Account</button>
+      </div>
+      <div id="out" class="console">Output will appear here...</div>
+      <h3 style="margin:20px 0 0">All Accounts</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Acc No</th><th>Name</th><th>Balance</th></tr></thead>
+          <tbody id="tbl"></tbody>
+        </table>
+      </div>
+      <p class="note">This demo repeats the logic of the C++ program inside the browser, so it can be shown live. The original project is the C++ console application in the GitHub repository.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>How to Run</h2>
+<pre>g++ bms.cpp -o bank
+./bank        # on Windows: bank.exe</pre>
+  </section>
+
+  <section>
+    <h2>Future Scope</h2>
+    <div class="card">
+      <p>Add a graphical interface, store data in a database, encrypt PINs, add transaction history, and support multiple account types such as savings and current.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Made by Anushka Khandelwal &middot;
+  <a href="https://github.com/Anushkakhandelwal-24/Bank-Management-System-" target="_blank" rel="noopener">GitHub Repository</a>
+</footer>
+
+<script>
+  var KEY = "bms_demo_accounts";
+  var accounts = [];
+  try { accounts = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { accounts = []; }
+
+  function persist() { try { localStorage.setItem(KEY, JSON.stringify(accounts)); } catch (e) {} }
+
+  function show(msg, ok) {
+    var o = document.getElementById("out");
+    o.textContent = msg;
+    o.className = "console " + (ok ? "ok" : "err");
+  }
+
+  function readInputs() {
+    return {
+      no: parseInt(document.getElementById("accNo").value, 10),
+      name: document.getElementById("accName").value.trim(),
+      pin: parseInt(document.getElementById("accPin").value, 10),
+      amt: parseFloat(document.getElementById("accAmt").value)
+    };
+  }
+
+  function find(no) {
+    for (var i = 0; i < accounts.length; i++) if (accounts[i].no === no) return accounts[i];
+    return null;
+  }
+
+  function render() {
+    var body = document.getElementById("tbl");
+    body.textContent = "";
+    if (accounts.length === 0) {
+      var r = body.insertRow();
+      var c = r.insertCell();
+      c.colSpan = 3;
+      c.textContent = "No accounts to display.";
+      return;
+    }
+    accounts.forEach(function (a) {
+      var r = body.insertRow();
+      r.insertCell().textContent = a.no;
+      r.insertCell().textContent = a.name;
+      r.insertCell().textContent = a.balance.toFixed(2);
+    });
+  }
+
+  function createAccount() {
+    var v = readInputs();
+    if (isNaN(v.no)) return show("Enter an account number.", false);
+    if (find(v.no)) return show("This account number already exists!", false);
+    if (!v.name) return show("Enter the account holder name.", false);
+    if (isNaN(v.pin) || v.pin < 1000 || v.pin > 9999) return show("PIN must be exactly 4 digits.", false);
+    if (isNaN(v.amt) || v.amt < 500) return show("Minimum opening balance is 500.", false);
+    accounts.push({ no: v.no, name: v.name, pin: v.pin, balance: v.amt });
+    persist(); render();
+    show("Account created successfully!", true);
+  }
+
+  function transaction(isDeposit) {
+    var v = readInputs();
+    var a = find(v.no);
+    if (!a) return show("Account not found.", false);
+    if (v.pin !== a.pin) return show("Wrong PIN! Transaction cancelled.", false);
+    if (isNaN(v.amt) || v.amt <= 0) return show("Amount must be greater than 0.", false);
+    if (isDeposit) {
+      a.balance += v.amt;
+    } else {
+      if (v.amt > a.balance) return show("Insufficient balance!", false);
+      a.balance -= v.amt;
+    }
+    persist(); render();
+    show((isDeposit ? "Deposit" : "Withdrawal") + " successful!\nNew balance: " + a.balance.toFixed(2), true);
+  }
+
+  function checkBalance() {
+    var v = readInputs();
+    var a = find(v.no);
+    if (!a) return show("Account not found.", false);
+    if (v.pin !== a.pin) return show("Wrong PIN!", false);
+    show("Account No : " + a.no + "\nName       : " + a.name + "\nBalance    : " + a.balance.toFixed(2), true);
+  }
+
+  function deleteAccount() {
+    var v = readInputs();
+    var a = find(v.no);
+    if (!a) return show("Account not found.", false);
+    if (v.pin !== a.pin) return show("Wrong PIN! Account not deleted.", false);
+    accounts = accounts.filter(function (x) { return x.no !== v.no; });
+    persist(); render();
+    show("Account deleted successfully.", true);
+  }
+
+  render();
+</script>
+
+</body>
+</html>
